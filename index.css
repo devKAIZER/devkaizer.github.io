@@ -233,6 +233,42 @@ header {
   gap: 0.65rem;
 }
 
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--fg);
+  transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1626,14 +1662,32 @@ footer {
   .nav-links {
     display: none;
   }
+  .nav-links.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    gap: 0.25rem;
+  }
+  .nav-links.is-open a {
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+  .nav-toggle {
+    display: flex;
+  }
 }
 
 @media (max-width: 720px) {
   .brand-name {
-    font-size: 0.85rem;
-    line-height: 1.2;
-  }
-  .brand-sub {
     font-size: 0.62rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1663,9 +1717,14 @@ footer {
   .filter-btn {
     flex: 1 1 auto;
   }
-}
+  .nav-inner {
+    position: relative;
+  }
   .container {
     padding: 0 1.25rem;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
   }
   .cards-grid-2x2,
   .calc-options,
@@ -1693,11 +1752,67 @@ footer {
   .faq-answer {
     padding: 1rem 1.35rem 1.3rem;
   }
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+  .bonus-banner {
+    padding: 1.6rem 1.4rem;
+  }
+  .addon-box {
+    padding: 1.4rem;
+  }
+  .calc-summary {
+    padding: 1.4rem;
+  }
   .filter-bar {
     width: 100%;
   }
   .filter-btn {
     padding: 0.75rem 0.9rem;
     font-size: 0.64rem;
+  }
+  .calc-pkg-name {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-rate {
+    display: none;
+  }
+  .brand-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+  .nav-actions .btn {
+    padding: 0.65rem 0.7rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .section-head h2 {
+    font-size: 1.9rem;
+  }
+  .advisor-title {
+    font-size: 1.7rem;
+  }
+  .quote-text {
+    font-size: 1.1rem;
+  }
+  .award-title {
+    font-size: 1.35rem;
+  }
+  .service-card,
+  .term-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .stage-header h3 {
+    font-size: 1.5rem;
+  }
+  .calc-date-input {
+    width: 100%;
   }
 }

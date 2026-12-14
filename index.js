@@ -1,4 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('primary-nav');
+  navToggle.addEventListener('click', () => {
+    const open = navToggle.getAttribute('aria-expanded') !== 'true';
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navLinks.classList.toggle('is-open', open);
+  });
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+      navLinks.classList.remove('is-open');
+    }
+  });
+
   const filterButtons = document.querySelectorAll('.filter-btn');
   const stageBlocks = document.querySelectorAll('.stage-block');
 

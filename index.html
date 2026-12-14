@@ -24,7 +24,7 @@
         <span class="brand-name">Kaizer Barba <span class="brand-sub">Technical Consultant</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
         <a href="#about">About Me</a>
         <a href="#process">How It Works</a>
         <a href="#services">Rate Card</a>
@@ -35,7 +35,10 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#calculator" class="btn btn-primary">Estimate Rate</a>
+        <a href="#calculator" class="btn btn-primary">Estimate<span class="btn-rate">Rate</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
